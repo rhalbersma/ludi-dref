@@ -1,0 +1,19 @@
+#          Copyright Rein Halbersma 2026.
+# Distributed under the Boost Software License, Version 1.0.
+#    (See accompanying file LICENSE_1_0.txt or copy at
+#          http://www.boost.org/LICENSE_1_0.txt)
+
+# Mirrors the Coverage workflow's gate of 100% line and 100% branch coverage: the whole project and every patch stay at
+# 100%, with zero tolerance, so Codecov's statuses are a second gate that branch protection can require.
+coverage:
+  status:
+    project:
+      default:
+        target: 100%
+        threshold: 0%
+    patch:
+      default:
+        target: 100%
+        threshold: 0%
+
+comment: false
