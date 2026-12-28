@@ -173,7 +173,7 @@ auto dref_clone(dref_game const* game)
         });
 }
 
-auto dref_destroy(dref_game* game)
+auto dref_destroy(dref_game const* game)
         -> void
 {
         delete game;

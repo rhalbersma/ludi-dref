@@ -68,7 +68,7 @@ LUDI_DREF_API dref_game* dref_create(int variant);
 // A copy with the whole game so far, or a null pointer.
 LUDI_DREF_API dref_game* dref_clone(dref_game const* game);
 // Does nothing with a null pointer.
-LUDI_DREF_API void dref_destroy(dref_game* game);
+LUDI_DREF_API void dref_destroy(dref_game const* game);
 
 LUDI_DREF_API int dref_variant(dref_game const* game);
 // Starts again from a position such as "W:W31-50:B1-20". Returns 1, or 0 if it is not a legal one.

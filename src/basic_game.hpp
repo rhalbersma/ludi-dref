@@ -27,6 +27,7 @@
 
 namespace dctl = ludi::dctl;
 
+// NOLINTBEGIN(readability-redundant-parentheses): clang-tidy 23 reads a class-type template parameter as parenthesized
 template<dctl::variant const& V>
 class basic_game : public game
 {
@@ -243,6 +244,7 @@ private:
                 }
         }
 };
+// NOLINTEND(readability-redundant-parentheses)
 
 // The entry of a variant, by its name here and the one that Hub has for it.
 template<dctl::variant const& V>
