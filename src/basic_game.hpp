@@ -9,8 +9,8 @@
 #include "game.hpp"                     // entry, game, point
 #include <ludi/dctl/action.hpp>         // IWYU pragma: keep; formatter
 #include <ludi/dctl/game.hpp>           // draw_type, record, terminal, terminal_type, utility
-#include <ludi/dctl/state.hpp>          // basic_state, color, initial_state
-#include <ludi/dctl/transition.hpp>     // basic_successor
+#include <ludi/dctl/state.hpp>          // color, initial_state, state
+#include <ludi/dctl/transition.hpp>     // successor
 #include <ludi/dctl/ui/hub.hpp>         // read_action
 #include <ludi/dctl/ui/pdn.hpp>         // game_type, read, read_action, write_action
 #include <ludi/dctl/variant.hpp>        // variant
@@ -30,8 +30,8 @@ namespace dctl = ludi::dctl;
 template<dctl::variant const& V>
 class basic_game : public game
 {
-        using state_type  = dctl::basic_state<V>;
-        using transition  = dctl::basic_successor<V>;
+        using state_type  = dctl::state<V>;
+        using transition  = dctl::successor<V>;
         using record_type = dctl::record<state_type>;
         using action_list = decltype(transition::actions(std::declval<state_type const&>()));
 

@@ -41,7 +41,7 @@ if(NOT ludi-dctl_FOUND)
     FetchContent_Declare(
         ludi-dctl
         GIT_REPOSITORY https://github.com/rhalbersma/ludi-dctl.git
-        GIT_TAG 172adefa # not yet on main
+        GIT_TAG d747a95fb84ddef32c7eacc99aea450a66c085bf
         SYSTEM
         EXCLUDE_FROM_ALL
     )
