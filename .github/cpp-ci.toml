@@ -73,6 +73,12 @@ with = """
 vcpkg: true
 """
 
+[jobs.msvc-analyze]
+with = """
+# As CodeQL.
+build_targets: ^ludi-dref$
+"""
+
 [setup]
 boost = "accumulators,algorithm,container,integer,test"
 

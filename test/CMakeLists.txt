@@ -102,5 +102,7 @@ foreach(t ${targets})
         ludi_dref_test_options
     )
 
-    add_test(NAME ${target_id} COMMAND ${target_id} --log_level=all)
+    # Not --log_level=all: games makes 220,000 checks, and a line for each that passed (40 MB) takes a runner with
+    # Visual Studio 2026 more than its 25 minutes to write.
+    add_test(NAME ${target_id} COMMAND ${target_id} --log_level=test_suite)
 endforeach()
