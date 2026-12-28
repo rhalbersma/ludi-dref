@@ -28,4 +28,4 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: rhalbersma/cpp-ci/.github/workflows/codeql.yml@b8a8812cefbdab8185d009dacaa2e5d63ddc68ac # v0.27.1
+    uses: rhalbersma/cpp-ci/.github/workflows/codeql.yml@067959407e113a1f50a7cb7a886180b61d64901e # v0.27.2

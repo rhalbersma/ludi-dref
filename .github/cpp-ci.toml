@@ -9,8 +9,8 @@
 
 prefix = "LUDI_DREF"
 copyright = "2026"
-pin = "b8a8812cefbdab8185d009dacaa2e5d63ddc68ac"
-release = "v0.27.1"
+pin = "067959407e113a1f50a7cb7a886180b61d64901e"
+release = "v0.27.2"
 
 [readme]
 repository = "rhalbersma/ludi-dref"
