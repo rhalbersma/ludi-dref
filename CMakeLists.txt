@@ -18,8 +18,12 @@ include(GNUInstallDirs)
 # Keep every target created by this project in the strictly conforming C++ dialect.
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# A program loads the library at run time, so that is what it is by default. Emscripten has no shared libraries.
+# A program loads the library at run time, so that is what it is by default. Emscripten's shared libraries are side
+# modules, which only a program built as a main module can use.
 get_property(ludi_dref_can_share GLOBAL PROPERTY TARGET_SUPPORTS_SHARED_LIBS)
+if(EMSCRIPTEN)
+    set(ludi_dref_can_share OFF)
+endif()
 option(LUDI_DREF_SHARED "Build ludi-dref as a shared library" ${ludi_dref_can_share})
 # For a release, so that it runs on a machine without the compiler's runtime. Not the default, as the sanitizers cannot do it.
 option(LUDI_DREF_STATIC_RUNTIME "Link the C++ runtime into the shared library" OFF)
