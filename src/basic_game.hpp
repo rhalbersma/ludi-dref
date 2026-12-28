@@ -244,6 +244,7 @@ private:
                 }
         }
 };
+
 // NOLINTEND(readability-redundant-parentheses)
 
 // The entry of a variant, by its name here and the one that Hub has for it.
