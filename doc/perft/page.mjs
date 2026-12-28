@@ -9,6 +9,10 @@
 const ITALIAN_CHANGED = "Italian, one rule changed";
 const OTHER_BOARDS = "Other boards";
 
+// A tab has the name that players use, as in the table of doc/hub.md, and else the library's name with a capital.
+const TITLES = { suicidecheckers: "Suicide checkers", pool: "Pool checkers", spanish: "Spanish, Portuguese" };
+const titleOf = (name) => TITLES[name] ?? name[0].toUpperCase() + name.slice(1);
+
 const element = (id) => document.getElementById(`perft-${id}`);
 const number = (n) => n.toLocaleString("en-US");
 
@@ -176,7 +180,7 @@ function show(title, fen) {
     tab = variants.includes(title) || title === OTHER_BOARDS ? title : variants[0];
     const playable = tab !== OTHER_BOARDS;
     element("tabs").replaceChildren(...[...variants, OTHER_BOARDS].map((name) => {
-        const a = make("a", { href: `#${new URLSearchParams({ variant: name })}` }, name);
+        const a = make("a", { href: `#${new URLSearchParams({ variant: name })}` }, titleOf(name));
         if (name === tab) {
             a.setAttribute("aria-current", "page");
         }
