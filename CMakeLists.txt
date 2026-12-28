@@ -93,8 +93,9 @@ target_compile_definitions(
     LUDI_DREF_BUILD
     LUDI_DREF_VERSION="${PROJECT_VERSION}"
 )
-# Only to build it: Ludi-dctl is header-only, so that not even the static library needs it afterwards.
-target_link_libraries(${PROJECT_NAME} PRIVATE $<BUILD_LOCAL_INTERFACE:ludi::dctl>)
+# Only to compile it: Ludi-dctl is header-only, so that not even the static library needs it afterwards. Nor does it start
+# the threads Ludi-dctl can: with their link options too, a program would have to be compiled for threads on Emscripten.
+target_link_libraries(${PROJECT_NAME} PRIVATE $<BUILD_LOCAL_INTERFACE:$<COMPILE_ONLY:ludi::dctl>>)
 if(LUDI_DREF_SHARED AND LUDI_DREF_STATIC_RUNTIME AND NOT MSVC AND NOT APPLE)
     target_link_options(${PROJECT_NAME} PRIVATE -static-libgcc -static-libstdc++ $<$<PLATFORM_ID:Windows>:-static>)
 endif()
