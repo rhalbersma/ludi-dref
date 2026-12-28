@@ -1,0 +1,7 @@
+# Copyright Rein Halbersma 2026. Distributed under the Boost Software License, Version 1.0. (See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+
+# For rhalbersma/cpp-ci's layering action, which the Audit workflow and tools/ci-local.sh audit run. The interface is one
+# C header, so there is nothing to layer: a C++ header that turns up here fails the check until it is given a kind.
+root = "include/ludi"
+shared = "detail"
+layers = []

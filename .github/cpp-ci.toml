@@ -1,0 +1,86 @@
+#          Copyright Rein Halbersma 2026.
+# Distributed under the Boost Software License, Version 1.0.
+#    (See accompanying file LICENSE_1_0.txt or copy at
+#          http://www.boost.org/LICENSE_1_0.txt)
+
+# What cpp-ci renders into .github/workflows: the stubs every library on cpp-ci shares, from this repository's own
+# values. Edit this, then run python3 -I "$(tools/cpp-ci.sh)/.github/actions/audit/stubs.py" --write; the Audit
+# workflow fails on a stub that differs from what renders, and on a workflow neither rendered nor listed under [own].
+
+prefix = "LUDI_DREF"
+copyright = "2026"
+pin = "067959407e113a1f50a7cb7a886180b61d64901e"
+release = "v0.27.2"
+
+[readme]
+repository = "rhalbersma/ludi-dref"
+
+[schedule]
+canary = "41 2 * * 0"
+claims = "37 9 * * 0"
+codeql = "43 6 * * 1"
+coverage = "10 3 * * 0"
+scorecard = "10 8 * * 1"
+
+[ladders.gcc]
+legs = ["i686", "hardened"]
+
+[ladders."clang-libc++"]
+legs = ["hardened"]
+
+[ladders.msvc]
+legs = ["x86"]
+
+[ladders.android]
+with = """
+# The tests are linked statically, which a shared library cannot be.
+cmake_args: -DLUDI_DREF_SHARED=OFF
+"""
+
+[jobs.clang-format]
+with = """
+paths: include src test
+"""
+
+[jobs.clang-tidy]
+with = """
+# The library's own sources, headers among them, come from the compile database.
+include_dir: ""
+test_dir: test/src
+"""
+
+[jobs.codeql]
+with = """
+# The library is compiled, so it is what is analysed; there are no header.* targets.
+build_targets: ^ludi-dref$
+"""
+
+[jobs.coverage]
+with = """
+fail_under_line: 100
+fail_under_branch: 100
+"""
+
+[jobs.compile-budget]
+with = """
+# The one header is C.
+glob: "**/*.h"
+"""
+
+[jobs.consumption]
+with = """
+# Ludi-dctl, which the library is built with, needs Boost's headers.
+vcpkg: true
+"""
+
+[jobs.msvc-analyze]
+with = """
+# As CodeQL.
+build_targets: ^ludi-dref$
+"""
+
+[setup]
+boost = "accumulators,algorithm,container,integer,test"
+
+[changes]
+readme_examples = true
