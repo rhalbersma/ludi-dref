@@ -194,7 +194,7 @@ private:
         }
 
         [[nodiscard]] auto state_after(std::size_t plies) const
-                -> state_type const&
+                -> state_type
         {
                 return plies == 0 ? m_start : m_plies[plies - 1].state;
         }
