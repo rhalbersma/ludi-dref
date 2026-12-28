@@ -245,8 +245,6 @@ private:
         }
 };
 
-// NOLINTEND(readability-redundant-parentheses)
-
 // The entry of a variant, by its name here and the one that Hub has for it.
 template<dctl::variant const& V>
 [[nodiscard]] constexpr auto make_entry(char const* name, char const* hub_name)
@@ -267,5 +265,7 @@ template<dctl::variant const& V>
                 .create = [] -> std::unique_ptr<game> { return std::make_unique<basic_game<V>>(); },
         };
 }
+
+// NOLINTEND(readability-redundant-parentheses)
 
 #endif // LUDI_DREF_SRC_BASIC_GAME_HPP
