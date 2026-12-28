@@ -31,3 +31,6 @@ jobs:
       pages: write
       id-token: write
     uses: rhalbersma/cpp-ci/.github/workflows/pages.yml@067959407e113a1f50a7cb7a886180b61d64901e # v0.27.2
+    with:
+      # The perft page runs the library in the browser.
+      module_dir: doc

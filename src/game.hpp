@@ -24,20 +24,21 @@ public:
                 std::string reason;
         };
 
-        [[nodiscard]] virtual auto clone() const -> std::unique_ptr<game>   = 0;
-        [[nodiscard]] virtual auto set_fen(std::string_view fen) -> bool    = 0;
-        [[nodiscard]] virtual auto fen() const -> std::string               = 0;
-        [[nodiscard]] virtual auto squares() const -> std::string           = 0;
-        [[nodiscard]] virtual auto hub_position() const -> std::string      = 0;
-        [[nodiscard]] virtual auto num_moves() const -> int                 = 0;
-        [[nodiscard]] virtual auto from(int move) const -> int              = 0;
-        [[nodiscard]] virtual auto dest(int move) const -> int              = 0;
-        [[nodiscard]] virtual auto hub(int move) const -> std::string       = 0;
-        [[nodiscard]] virtual auto pdn(int move) const -> std::string       = 0;
-        [[nodiscard]] virtual auto find(std::string_view text) const -> int = 0;
-        virtual void make(int move)                                         = 0;
-        [[nodiscard]] virtual auto undo() -> bool                           = 0;
-        [[nodiscard]] virtual auto judge() const -> ending                  = 0;
+        [[nodiscard]] virtual auto clone() const -> std::unique_ptr<game>                          = 0;
+        [[nodiscard]] virtual auto set_fen(std::string_view fen) -> bool                           = 0;
+        [[nodiscard]] virtual auto fen() const -> std::string                                      = 0;
+        [[nodiscard]] virtual auto squares() const -> std::string                                  = 0;
+        [[nodiscard]] virtual auto hub_position() const -> std::string                             = 0;
+        [[nodiscard]] virtual auto num_moves() const -> int                                        = 0;
+        [[nodiscard]] virtual auto from(int move) const -> int                                     = 0;
+        [[nodiscard]] virtual auto dest(int move) const -> int                                     = 0;
+        [[nodiscard]] virtual auto hub(int move) const -> std::string                              = 0;
+        [[nodiscard]] virtual auto pdn(int move) const -> std::string                              = 0;
+        [[nodiscard]] virtual auto find(std::string_view text) const -> int                        = 0;
+        virtual void make(int move)                                                                = 0;
+        [[nodiscard]] virtual auto undo() -> bool                                                  = 0;
+        [[nodiscard]] virtual auto perft(int move, int depth, bool every_order) const -> long long = 0;
+        [[nodiscard]] virtual auto judge() const -> ending                                         = 0;
 
 protected:
         // Copied and moved as a whole only, by the class that derives from it.

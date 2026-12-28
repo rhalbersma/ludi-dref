@@ -102,6 +102,11 @@ LUDI_DREF_API int dref_find_move(dref_game const* game, char const* text);
 LUDI_DREF_API int dref_make(dref_game* game, int move);
 // Takes back the last move. Returns 1, or 0 at the start.
 LUDI_DREF_API int dref_undo(dref_game* game);
+// Perft: the number of lines of exactly this many moves that start with this one, to compare with another program's. Its sum
+// over the moves is the perft of the position. A side without moves ends a line early, but a draw does not. Captures that
+// take the same pieces to the same square are one move, unless every_order is not 0: then each order counts. Each move more
+// takes several times as long. Returns -1 for a move that is not there, or a depth below 1.
+LUDI_DREF_API long long dref_perft(dref_game const* game, int move, int depth, int every_order);
 
 enum dref_verdict
 {

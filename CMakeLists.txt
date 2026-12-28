@@ -108,6 +108,9 @@ if(PROJECT_IS_TOP_LEVEL)
     if(BUILD_TESTING)
         add_subdirectory(test)
     endif()
+    if(EMSCRIPTEN)
+        add_subdirectory(web)
+    endif()
 endif()
 
 install(

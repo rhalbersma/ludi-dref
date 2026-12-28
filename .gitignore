@@ -12,3 +12,6 @@
 
 # Written by Python beside a script it imports or compiles.
 __pycache__/
+
+# This repository's own, from .github/cpp-ci.toml.
+/doc/perft/ludi_dref.*
