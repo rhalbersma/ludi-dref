@@ -262,6 +262,13 @@ auto dref_undo(dref_game* game)
         return guarded(0, [&] -> int { return game->played->undo() ? 1 : 0; });
 }
 
+// NOLINTNEXTLINE(google-runtime-int): the interface is C, whose integer of 64 bits this is
+auto dref_perft(dref_game const* game, int move, int depth, int every_order)
+        -> long long
+{
+        return guarded(-1LL, [&] -> long long { return has_move(*game, move) and depth > 0 ? game->played->perft(move, depth, every_order != 0) : -1; });
+}
+
 auto dref_judge(dref_game const* game, char* reason, int size)
         -> int
 {

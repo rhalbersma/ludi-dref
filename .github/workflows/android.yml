@@ -29,7 +29,7 @@ jobs:
   android_ladder:
     needs: changes
     if: needs.changes.outputs.build == 'true'
-    uses: rhalbersma/cpp-ci/.github/workflows/android-ndk.yml@067959407e113a1f50a7cb7a886180b61d64901e # v0.27.2
+    uses: rhalbersma/cpp-ci/.github/workflows/android-ndk.yml@dd20cfc52b076838ba03c0eec7a13fd455657df0 # v0.29.0
     with:
       # The tests are linked statically, which a shared library cannot be.
       cmake_args: -DLUDI_DREF_SHARED=OFF

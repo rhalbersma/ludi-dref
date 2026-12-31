@@ -22,6 +22,7 @@ hooks:
 nav:
   - Overview: index.md
   - Engines over Hub: hub.md
+  - Perft: perft.md
   - Design: design.md
 
 theme:

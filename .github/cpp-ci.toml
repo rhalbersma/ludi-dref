@@ -9,8 +9,11 @@
 
 prefix = "LUDI_DREF"
 copyright = "2026"
-pin = "067959407e113a1f50a7cb7a886180b61d64901e"
-release = "v0.27.2"
+pin = "dd20cfc52b076838ba03c0eec7a13fd455657df0"
+release = "v0.29.0"
+
+# What Emscripten builds for the perft page.
+gitignore = ["/doc/perft/ludi_dref.*"]
 
 [readme]
 repository = "rhalbersma/ludi-dref"
@@ -65,6 +68,12 @@ fail_under_branch: 100
 with = """
 # The one header is C.
 glob: "**/*.h"
+"""
+
+[jobs.pages]
+with = """
+# The perft page runs the library in the browser.
+module_dir: doc
 """
 
 [jobs.consumption]

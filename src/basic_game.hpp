@@ -6,24 +6,25 @@
 #ifndef LUDI_DREF_SRC_BASIC_GAME_HPP
 #define LUDI_DREF_SRC_BASIC_GAME_HPP
 
-#include "game.hpp"                     // entry, game, point
-#include <ludi/dctl/action.hpp>         // IWYU pragma: keep; formatter
-#include <ludi/dctl/game.hpp>           // draw_type, record, terminal, terminal_type, utility
-#include <ludi/dctl/state.hpp>          // color, initial_state, state
-#include <ludi/dctl/transition.hpp>     // successor
-#include <ludi/dctl/ui/hub.hpp>         // read_action
-#include <ludi/dctl/ui/pdn.hpp>         // game_type, read, read_action, write_action
-#include <ludi/dctl/variant.hpp>        // variant
-#include <ludi/geom/labels/numeric.hpp> // from_numeric, to_numeric
-#include <algorithm>                    // find
-#include <cstddef>                      // size_t
-#include <format>                       // format
-#include <memory>                       // make_unique, unique_ptr
-#include <ranges>                       // begin, distance, iota
-#include <string>                       // string, to_string
-#include <string_view>                  // string_view
-#include <utility>                      // declval, move
-#include <vector>                       // vector
+#include "game.hpp"                      // entry, game, point
+#include <ludi/dctl/action.hpp>          // IWYU pragma: keep; formatter
+#include <ludi/dctl/game.hpp>            // draw_type, record, terminal, terminal_type, utility
+#include <ludi/dctl/state.hpp>           // color, initial_state, state
+#include <ludi/dctl/transition.hpp>      // keep_duplicates_tag, successor
+#include <ludi/dctl/ui/hub.hpp>          // read_action
+#include <ludi/dctl/ui/pdn.hpp>          // game_type, read, read_action, write_action
+#include <ludi/dctl/variant.hpp>         // variant
+#include <ludi/geom/labels/numeric.hpp>  // from_numeric, to_numeric
+#include <ludi/tree/algorithm/perft.hpp> // perft
+#include <algorithm>                     // count, find
+#include <cstddef>                       // size_t
+#include <format>                        // format
+#include <memory>                        // make_unique, unique_ptr
+#include <ranges>                        // begin, distance, iota
+#include <string>                        // string, to_string
+#include <string_view>                   // string_view
+#include <utility>                       // declval, move
+#include <vector>                        // vector
 
 namespace dctl = ludi::dctl;
 
@@ -170,6 +171,22 @@ public:
                 m_record.undo();
                 m_plies.pop_back();
                 return true;
+        }
+
+        // NOLINTNEXTLINE(bugprone-easily-swappable-parameters): the C interface has them in this order
+        [[nodiscard]] auto perft(int move, int depth, bool every_order) const
+                -> long long override
+        {
+                using every_successor = dctl::successor<V, dctl::keep_duplicates_tag>;
+
+                auto const& a    = action(move);
+                auto const child = transition::result(state(), a);
+                auto const plies = static_cast<std::size_t>(depth) - 1;
+                if (not every_order) {
+                        return static_cast<long long>(ludi::tree::perft(transition(), child, plies));
+                }
+                auto const orders = std::ranges::count(every_successor::actions(state()), a);
+                return static_cast<long long>(orders) * static_cast<long long>(ludi::tree::perft(every_successor(), child, plies));
         }
 
         [[nodiscard]] auto judge() const
