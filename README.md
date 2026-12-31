@@ -12,6 +12,9 @@ at run time, as a tournament manager does that knows nothing of draughts itself.
 [ludi-dctl](https://github.com/rhalbersma/ludi-dctl), which is C++23 and is compiled into the library, so that a program
 that uses ludi-dref needs neither a C++ compiler nor Boost.
 
+On its [perft page](https://rhalbersma.github.io/ludi-dref/perft/) the library runs in your browser and counts the ways to
+play a number of moves from any position of a variant, the usual test of a move generator.
+
 ludi-dref is one of the ludi libraries for board games, beside [ludi-geom](https://github.com/rhalbersma/ludi-geom),
 [ludi-tree](https://github.com/rhalbersma/ludi-tree) and ludi-dctl.
 
