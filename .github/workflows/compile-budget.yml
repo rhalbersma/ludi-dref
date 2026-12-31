@@ -27,7 +27,7 @@ jobs:
   # What each public header costs to include on its own, against the pull request's base: a count grown by more than 5%
   # fails.
   compile_budget:
-    uses: rhalbersma/cpp-ci/.github/workflows/compile-budget.yml@067959407e113a1f50a7cb7a886180b61d64901e # v0.27.2
+    uses: rhalbersma/cpp-ci/.github/workflows/compile-budget.yml@dd20cfc52b076838ba03c0eec7a13fd455657df0 # v0.29.0
     with:
       # The one header is C.
       glob: "**/*.h"

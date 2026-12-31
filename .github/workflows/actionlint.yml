@@ -22,4 +22,4 @@ on:
 jobs:
   # Every workflow here is valid, and every shell step passes shellcheck.
   actionlint:
-    uses: rhalbersma/cpp-ci/.github/workflows/actionlint.yml@067959407e113a1f50a7cb7a886180b61d64901e # v0.27.2
+    uses: rhalbersma/cpp-ci/.github/workflows/actionlint.yml@dd20cfc52b076838ba03c0eec7a13fd455657df0 # v0.29.0

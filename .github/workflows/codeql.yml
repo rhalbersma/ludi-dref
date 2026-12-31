@@ -28,7 +28,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: rhalbersma/cpp-ci/.github/workflows/codeql.yml@067959407e113a1f50a7cb7a886180b61d64901e # v0.27.2
+    uses: rhalbersma/cpp-ci/.github/workflows/codeql.yml@dd20cfc52b076838ba03c0eec7a13fd455657df0 # v0.29.0
     with:
       # The library is compiled, so it is what is analysed; there are no header.* targets.
       build_targets: ^ludi-dref$
