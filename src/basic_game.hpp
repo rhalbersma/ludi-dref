@@ -173,6 +173,7 @@ public:
                 return true;
         }
 
+        // NOLINTNEXTLINE(bugprone-easily-swappable-parameters): the C interface has them in this order
         [[nodiscard]] auto perft(int move, int depth, bool every_order) const
                 -> long long override
         {
