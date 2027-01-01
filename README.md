@@ -95,7 +95,7 @@ This makes `ludi_dref.dll`, `libludi_dref.so` or `libludi_dref.dylib`. With `LUD
 hold the C++ runtime, so that they run where the compiler is not installed; without it they need that of the compiler.
 `LUDI_DREF_SHARED=OFF` makes a static library.
 
-In CMake, `find_package(ludi-dref 0.1.0 CONFIG REQUIRED)`, `add_subdirectory(external/ludi-dref)` and `FetchContent` all
+In CMake, `find_package(ludi-dref 0.2.0 CONFIG REQUIRED)`, `add_subdirectory(external/ludi-dref)` and `FetchContent` all
 provide the target `ludi::dref`:
 
 ```cmake
@@ -103,7 +103,7 @@ include(FetchContent)
 FetchContent_Declare(
     ludi-dref
     GIT_REPOSITORY https://github.com/rhalbersma/ludi-dref.git
-    GIT_TAG v0.1.0 # The newest release; main carries what has merged since.
+    GIT_TAG v0.2.0 # The newest release; main carries what has merged since.
 )
 FetchContent_MakeAvailable(ludi-dref)
 
