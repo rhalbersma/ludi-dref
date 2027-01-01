@@ -6,18 +6,19 @@
 #ifndef LUDI_DREF_SRC_REFEREE_HPP
 #define LUDI_DREF_SRC_REFEREE_HPP
 
-#include <ludi/dref.h> // dref_*
-#include <array>       // array
-#include <cstddef>     // size_t
-#include <format>      // format
-#include <iterator>    // istream_iterator
-#include <memory>      // unique_ptr
-#include <ranges>      // drop, iota, subrange
-#include <sstream>     // istringstream
-#include <string>      // string
-#include <string_view> // string_view
-#include <utility>     // move
-#include <vector>      // vector
+#include <ludi/dref.h>      // dref_*
+#include <array>            // array
+#include <cstddef>          // size_t
+#include <format>           // format
+#include <initializer_list> // initializer_list
+#include <iterator>         // istream_iterator
+#include <memory>           // unique_ptr
+#include <ranges>           // drop, iota, subrange
+#include <sstream>          // istringstream
+#include <string>           // string
+#include <string_view>      // string_view
+#include <utility>          // move
+#include <vector>           // vector
 
 // The referee as a program: it answers one line of text with others, as doc/referee.md describes. All that it remembers from
 // one line to the next is the variant.
@@ -86,7 +87,14 @@ private:
         {
                 auto lines = std::format("id name ludi-dref {}\nid author Rein Halbersma\n", dref_version());
                 for (auto const v : std::views::iota(0, dref_num_variants())) {
-                        lines += std::format("variant {}\n", dref_variant_name(v));
+                        auto const name = std::string_view(dref_variant_name(v));
+                        lines += std::format("variant {}", name);
+                        for (char const* other : {dref_hub_name(v), dref_variant_alias(v)}) {
+                                if (other != nullptr and other != name) {
+                                        lines += std::format(" {}", other);
+                                }
+                        }
+                        lines += "\n";
                 }
                 return lines + "refereeok\n";
         }

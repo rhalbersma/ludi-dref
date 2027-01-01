@@ -262,15 +262,24 @@ private:
         }
 };
 
-// The entry of a variant, by its name here and the one that Hub has for it.
+// Every variant has two more goals: to lose all pieces, without the draws against a lone king, and to get the first king,
+// which cannot end in a draw.
 template<dctl::variant const& V>
-[[nodiscard]] constexpr auto make_entry(char const* name, char const* hub_name)
+inline constexpr auto giveaway = (V - dctl::endgames) | dctl::goals::misere;
+
+template<dctl::variant const& V>
+inline constexpr auto breakthrough = V | dctl::goals::first_king | dctl::draws::none;
+
+// The entry of a variant, by its name here, the one that Hub has for it if that is another, and any other name.
+template<dctl::variant const& V>
+[[nodiscard]] constexpr auto make_entry(char const* name, char const* hub_name = nullptr, char const* alias = nullptr)
         -> entry
 {
         constexpr auto bounds = V.board.region.bounding_rect();
         return {
                 .name        = name,
-                .hub_name    = hub_name,
+                .hub_name    = hub_name == nullptr ? name : hub_name,
+                .alias       = alias,
                 .width       = bounds.width(),
                 .height      = bounds.height(),
                 .num_squares = bounds.width() * bounds.height() / 2,

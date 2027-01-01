@@ -60,6 +60,7 @@ struct entry
 {
         char const* name;
         char const* hub_name;
+        char const* alias;
         int width;
         int height;
         int num_squares;

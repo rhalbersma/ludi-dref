@@ -4,6 +4,11 @@
 
 - `dref` is the referee as a program, which answers questions in text on standard input and output:
   [its protocol](doc/referee.md) has nothing of draughts in it, so that a tournament manager can use it for any game.
+- A variant has the name of its rules, and then that of its goal if it is not the usual one: `checkers`,
+  `checkers-giveaway`, `checkers-breakthrough`. Every variant has all three now.
+- Frysk! is new, as `frysk`. With it there are 36 variants in place of 15.
+- `breakthrough`, `losing`, `suicidecheckers` and `kingscourt` have a new name, and `dref_find_variant` still finds them
+  by the old one, as it does by their name in Hub. `dref_variant_alias` has such another name.
 - A release carries the program, ready to use, beside the library.
 - The tests are built for `x86-64-v3` on x86-64. The library and the program still run on any x86-64 processor.
 

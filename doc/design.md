@@ -37,7 +37,8 @@ It uses only the C interface of the library, in `src/referee.hpp`.
 ## The implementation
 
 `game` is the abstract game that the C functions call, and `basic_game` implements it once, as a template over the
-variants of ludi-dctl. Each variant is thus one line in a table. The tables are in three files, as each variant takes
+variants of ludi-dctl. Each variant is thus one line in a table, and the
+variants that differ in their goal alone share their moves. The tables are in three files, as each variant takes
 the compiler a while, and those can be compiled at the same time.
 
 Nothing that is thrown leaves a C function: each returns what its comment says for a failure, and the game is then as it

@@ -42,9 +42,12 @@ LUDI_DREF_API char const* dref_version(void);
 // The variants, numbered from 0. The functions below return a null pointer, 0 or -1 for a number that has none.
 
 LUDI_DREF_API int dref_num_variants(void);
-// A name for each of them, such as "international". The numbers may change between versions, but the names stay.
+// A name for each of them: "international", "international-giveaway", "international-breakthrough", and so on for the other
+// variants. The numbers may change between versions, but the names stay.
 LUDI_DREF_API char const* dref_variant_name(int variant);
-// The number of a name, or -1.
+// Another name for it, such as "suicidecheckers" for "checkers-giveaway", or a null pointer.
+LUDI_DREF_API char const* dref_variant_alias(int variant);
+// The number that has this name, alias or name in Hub, or -1.
 LUDI_DREF_API int dref_find_variant(char const* name);
 // What an engine that speaks Hub calls it, such as "normal".
 LUDI_DREF_API char const* dref_hub_name(int variant);

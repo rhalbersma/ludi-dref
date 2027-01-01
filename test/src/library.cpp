@@ -23,12 +23,37 @@ BOOST_AUTO_TEST_CASE(ItSaysWhichOneItIs)
 
 BOOST_AUTO_TEST_CASE(EveryVariantIsFoundByItsName)
 {
-        BOOST_CHECK_EQUAL(dref_num_variants(), 15);
+        BOOST_CHECK_EQUAL(dref_num_variants(), 36);
         for (auto v = 0; v < dref_num_variants(); ++v) {
                 BOOST_CHECK_EQUAL(dref_find_variant(dref_variant_name(v)), v);
         }
         BOOST_CHECK_EQUAL(dref_find_variant("chess"), -1);
+        BOOST_CHECK_EQUAL(dref_find_variant("chess-giveaway"), -1);
         BOOST_CHECK_EQUAL(dref_find_variant(nullptr), -1);
+}
+
+BOOST_AUTO_TEST_CASE(EveryVariantHasThreeGoals)
+{
+        for (auto v = 0; v < dref_num_variants(); v += 3) {
+                auto const name = std::string(dref_variant_name(v));
+                BOOST_CHECK(not name.contains('-'));
+                BOOST_CHECK_EQUAL(dref_variant_name(v + 1), name + "-giveaway");
+                BOOST_CHECK_EQUAL(dref_variant_name(v + 2), name + "-breakthrough");
+        }
+}
+
+BOOST_AUTO_TEST_CASE(AVariantIsFoundByItsOtherNamesToo)
+{
+        auto const found = [](char const* name) -> char const* { return dref_variant_name(dref_find_variant(name)); };
+        BOOST_CHECK_EQUAL(found("normal"), "international");
+        BOOST_CHECK_EQUAL(found("losing"), "international-giveaway");
+        BOOST_CHECK_EQUAL(found("bt"), "international-breakthrough");
+        BOOST_CHECK_EQUAL(found("breakthrough"), "international-breakthrough");
+        BOOST_CHECK_EQUAL(found("suicide"), "checkers-giveaway");
+        BOOST_CHECK_EQUAL(found("suicidecheckers"), "checkers-giveaway");
+        BOOST_CHECK_EQUAL(found("kingscourt"), "checkers-breakthrough");
+        BOOST_CHECK_EQUAL(dref_variant_alias(dref_find_variant("checkers-giveaway")), "suicidecheckers");
+        BOOST_CHECK(dref_variant_alias(dref_find_variant("checkers")) == nullptr);
 }
 
 BOOST_AUTO_TEST_CASE(AVariantThatIsNotThereHasNothing)
@@ -38,6 +63,7 @@ BOOST_AUTO_TEST_CASE(AVariantThatIsNotThereHasNothing)
                 auto row    = 0;
                 BOOST_CHECK(dref_variant_name(v) == nullptr);
                 BOOST_CHECK(dref_hub_name(v) == nullptr);
+                BOOST_CHECK(dref_variant_alias(v) == nullptr);
                 BOOST_CHECK_EQUAL(dref_game_type(v, nullptr, 0), -1);
                 BOOST_CHECK_EQUAL(dref_width(v), 0);
                 BOOST_CHECK_EQUAL(dref_height(v), 0);
@@ -54,8 +80,9 @@ BOOST_AUTO_TEST_CASE(AVariantHasTheNamesOfHubAndPdn)
                 return test::text_of([&](char* text, int size) -> int { return dref_game_type(dref_find_variant(variant), text, size); });
         };
         BOOST_CHECK_EQUAL(dref_hub_name(dref_find_variant("international")), "normal");
-        BOOST_CHECK_EQUAL(dref_hub_name(dref_find_variant("breakthrough")), "bt");
-        BOOST_CHECK_EQUAL(dref_hub_name(dref_find_variant("suicidecheckers")), "suicide");
+        BOOST_CHECK_EQUAL(dref_hub_name(dref_find_variant("international-breakthrough")), "bt");
+        BOOST_CHECK_EQUAL(dref_hub_name(dref_find_variant("checkers-giveaway")), "suicide");
+        BOOST_CHECK_EQUAL(dref_hub_name(dref_find_variant("russian-giveaway")), "russian-giveaway");
         BOOST_CHECK_EQUAL(game_type("international"), "20,W,10,10,N2,0");
         BOOST_CHECK_EQUAL(game_type("checkers"), "21,B,8,8,N1,0");
         BOOST_CHECK_EQUAL(game_type("russian"), "25,W,8,8,A0,0");

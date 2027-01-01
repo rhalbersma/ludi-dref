@@ -27,6 +27,14 @@ export const version = module.UTF8ToString(module._dref_version());
 
 export const variants = Array.from({ length: module._dref_num_variants() }, (_, v) => module.UTF8ToString(module._dref_variant_name(v)));
 
+// The variant that has this name, or another name for it, or undefined
+export function findVariant(name) {
+    const pointer = module.stringToNewUTF8(name);
+    const variant = module._dref_find_variant(pointer);
+    module._free(pointer);
+    return variants[variant];
+}
+
 export class Game {
     #game;
     #variant;

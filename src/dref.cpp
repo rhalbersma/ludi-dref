@@ -3,16 +3,17 @@
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
 
-#include "game.hpp"    // entry, game, large_boards, lettered_boards, numbered_boards
-#include "guarded.hpp" // guarded
-#include <ludi/dref.h> // dref_*
-#include <algorithm>   // copy_n, min
-#include <array>       // array
-#include <cstddef>     // ptrdiff_t, size_t
-#include <memory>      // make_unique, unique_ptr
-#include <ranges>      // iota
-#include <span>        // span
-#include <string_view> // string_view
+#include "game.hpp"         // entry, game, large_boards, lettered_boards, numbered_boards
+#include "guarded.hpp"      // guarded
+#include <ludi/dref.h>      // dref_*
+#include <algorithm>        // copy_n, min
+#include <array>            // array
+#include <cstddef>          // ptrdiff_t, size_t
+#include <initializer_list> // initializer_list
+#include <memory>           // make_unique, unique_ptr
+#include <ranges>           // iota
+#include <span>             // span
+#include <string_view>      // string_view
 
 struct dref_game
 {
@@ -98,6 +99,12 @@ auto dref_variant_name(int variant)
         return of_variant<char const*>(variant, nullptr, [](entry const& e) -> char const* { return e.name; });
 }
 
+auto dref_variant_alias(int variant)
+        -> char const*
+{
+        return of_variant<char const*>(variant, nullptr, [](entry const& e) -> char const* { return e.alias; });
+}
+
 auto dref_find_variant(char const* name)
         -> int
 {
@@ -105,8 +112,10 @@ auto dref_find_variant(char const* name)
                 return -1;
         }
         for (auto const v : std::views::iota(0, num_variants())) {
-                if (std::string_view(name) == dref_variant_name(v)) {
-                        return v;
+                for (char const* known : {dref_variant_name(v), dref_hub_name(v), dref_variant_alias(v)}) {
+                        if (known != nullptr and std::string_view(name) == known) {
+                                return v;
+                        }
                 }
         }
         return -1;

@@ -17,12 +17,9 @@ param name=variant value=checkers type=enum values="checkers italian"
 | :------ | :----- | :------------ | :------- | :------- | :---------- |
 | International | `normal` | White | b10 | d10 | 50: i1 |
 | Killer | `killer` | White | b10 | d10 | 50: i1 |
-| Breakthrough | `bt` | White | b10 | d10 | 50: i1 |
 | Frisian | `frisian` | White | b10 | d10 | 50: i1 |
-| Losing | `losing` | White | b10 | d10 | 50: i1 |
+| Frysk! | `frysk` | White | b10 | d10 | 50: i1 |
 | Checkers | `checkers` | Black | b8 | d8 | 32: g1 |
-| Suicide checkers | `suicide` | Black | b8 | d8 | 32: g1 |
-| Kingscourt | `kingscourt` | Black | b8 | d8 | 32: g1 |
 | Pool checkers | `pool` | Black | b8 | d8 | 32: g1 |
 | Italian | `italian` | White | a8 | c8 | 32: h1 |
 | Spanish, Portuguese | `spanish` | White | h1 | f1 | 32: a8 |
@@ -30,6 +27,16 @@ param name=variant value=checkers type=enum values="checkers italian"
 | Brazilian | `brazilian` | White | b8 | d8 | 32: g1 |
 | Czech | `czech` | White | b8 | d8 | 32: g1 |
 | Thai | `thai` | White | b8 | d8 | 32: g1 |
+
+Each of them has two more goals, for which its name gets `-giveaway`, where you win by losing your pieces, or
+`-breakthrough`, where the first king wins: `russian-giveaway`, `pool-breakthrough`. Four have a shorter name in Hub:
+
+| Variant | In Hub |
+| :------ | :----- |
+| International giveaway | `losing` |
+| International breakthrough | `bt` |
+| Checkers giveaway, or suicide checkers | `suicide` |
+| Checkers breakthrough, or Kingscourt | `kingscourt` |
 
 The columns a to h and the rows 1 to 8 are those of chess: a1 is at White's lower left. Black is the side with the dark
 men, which other texts on checkers call red.

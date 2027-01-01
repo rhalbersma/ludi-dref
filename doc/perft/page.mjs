@@ -10,15 +10,15 @@ const ITALIAN_CHANGED = "Italian, one rule changed";
 const OTHER_BOARDS = "Other boards";
 
 // A tab has the name that players use, as in the table of doc/hub.md, and else the library's name with a capital.
-const TITLES = { suicidecheckers: "Suicide checkers", pool: "Pool checkers", spanish: "Spanish, Portuguese" };
+const TITLES = { frysk: "Frysk!", pool: "Pool checkers", spanish: "Spanish, Portuguese" };
 const titleOf = (name) => TITLES[name] ?? name[0].toUpperCase() + name.slice(1);
 
 const element = (id) => document.getElementById(`perft-${id}`);
 const number = (n) => n.toLocaleString("en-US");
 
-let Game, variants, version, published;
+let Game, findVariant, variants, version, published;
 try {
-    [{ Game, variants, version }, published] = await Promise.all([
+    [{ Game, findVariant, variants, version }, published] = await Promise.all([
         import("./dref.mjs"),
         fetch(new URL("published.json", import.meta.url)).then((response) => response.json()),
     ]);
@@ -26,6 +26,10 @@ try {
     element("loading").textContent = "The library did not load: this copy of the site was built without it, or the browser cannot run it.";
     throw error;
 }
+
+// The goal of a game changes nothing in the counts, so the variants with another goal have no tab.
+variants = variants.filter((name) => !name.includes("-"));
+const tabOf = (title) => findVariant(title ?? "")?.split("-")[0] ?? variants[0];
 
 let tab;            // the variant, or the title of the table
 let game;           // the position shown
@@ -177,7 +181,7 @@ function setPosition(fen) {
 
 function show(title, fen) {
     stop();
-    tab = variants.includes(title) || title === OTHER_BOARDS ? title : variants[0];
+    tab = title === OTHER_BOARDS ? title : tabOf(title);
     const playable = tab !== OTHER_BOARDS;
     element("tabs").replaceChildren(...[...variants, OTHER_BOARDS].map((name) => {
         const a = make("a", { href: `#${new URLSearchParams({ variant: name })}` }, titleOf(name));

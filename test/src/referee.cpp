@@ -17,8 +17,8 @@ BOOST_AUTO_TEST_CASE(ItListsTheVariants)
 {
         auto const text = referee().answer("referee");
         BOOST_CHECK(text.starts_with(std::string("id name ludi-dref ") + dref_version() + "\nid author "));
-        BOOST_CHECK(text.contains("\nvariant international\n"));
-        BOOST_CHECK(text.ends_with("\nvariant thai\nrefereeok\n"));
+        BOOST_CHECK(text.contains("\nvariant international normal\nvariant international-giveaway losing\nvariant international-breakthrough bt breakthrough\nvariant killer\n"));
+        BOOST_CHECK(text.ends_with("\nvariant thai-breakthrough\nrefereeok\n"));
         BOOST_CHECK_EQUAL(std::ranges::count(text, '\n'), dref_num_variants() + 3);
 }
 
@@ -81,6 +81,8 @@ BOOST_AUTO_TEST_CASE(WhatItCannotAnswerChangesNothing)
         auto r = referee();
         BOOST_CHECK_EQUAL(r.answer(""), "");
         BOOST_CHECK_EQUAL(r.answer("position startpos"), "error position before variant\n");
+        BOOST_CHECK_EQUAL(r.answer("variant kingscourt"), r.answer("variant checkers-breakthrough"));
+        BOOST_CHECK(r.answer("variant frysk").ends_with("startpos W:B1,2,3,4,5:W46,47,48,49,50\n"));
         BOOST_CHECK_EQUAL(r.answer("variant chess"), "error unknown variant chess\n");
         BOOST_CHECK_EQUAL(r.answer("variant"), "error unknown variant variant\n");
         static_cast<void>(r.answer("variant checkers"));

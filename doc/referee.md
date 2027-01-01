@@ -9,8 +9,9 @@ so a program for another game can speak it too.
 > referee
 id name ludi-dref 0.3.0
 id author Rein Halbersma
-variant international
+variant international normal
 variant frisian
+variant frisian-giveaway
 (and the others)
 refereeok
 > variant frisian
@@ -31,14 +32,14 @@ elsewhere. The referee speaks only when it is asked, and answers each question b
 
 | Question | Answer, line by line |
 | :------- | :------------------- |
-| `referee` | `id name` and `id author`, a line `variant NAME` for each variant, and `refereeok` |
+| `referee` | `id name` and `id author`, a line `variant NAME OTHER...` for each variant, with its other names if it has any, and `refereeok` |
 | `variant NAME` | `board WIDTH HEIGHT`, a line `tag NAME VALUE` for each tag that the record of a game has, and `startpos FEN` |
 | `position startpos` | `position FEN`, `turn white` or `turn black`, `moves` with the legal ones, and `result` |
 | `position startpos moves MOVE...` | the same, after these moves |
 | `position fen FEN moves MOVE...` | the same, from another position |
 | `quit` | none: the program ends, as it does at the end of its input |
 
-`variant` comes before the first `position`, and stays until the next one. `position` has the whole game so far each
+`variant` takes any name of a variant, comes before the first `position`, and stays until the next one. `position` has the whole game so far each
 time, as in UCI, since a repetition or a count of moves may depend on it. Nothing else is remembered, so one process can
 serve any number of games of a variant.
 

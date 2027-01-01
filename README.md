@@ -6,11 +6,11 @@
 [![Standard](https://img.shields.io/badge/c%2B%2B-23-blue.svg)](https://en.wikipedia.org/wiki/C%2B%2B#Standardization)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/rhalbersma/ludi-dref/badge)](https://scorecard.dev/viewer/?uri=github.com/rhalbersma/ludi-dref)
 
-ludi-dref is a small shared library that knows the rules of fifteen draughts and checkers variants: the legal moves of a
-position, and when a game is over and who won it. Its interface is plain C, so that a program in any language can load it
-at run time, as a tournament manager does that knows nothing of draughts itself. The rules are those of
-[ludi-dctl](https://github.com/rhalbersma/ludi-dctl), which is C++23 and is compiled into the library, so that a program
-that uses ludi-dref needs neither a C++ compiler nor Boost.
+ludi-dref is a small shared library that knows the rules of twelve draughts and checkers variants, each with three goals:
+the legal moves of a position, and when a game is over and who won it. Its interface is plain C, so that a program in any
+language can load it at run time, as a tournament manager does that knows nothing of draughts itself. The rules are those
+of [ludi-dctl](https://github.com/rhalbersma/ludi-dctl), which is C++23 and is compiled into the library, so that a
+program that uses ludi-dref needs neither a C++ compiler nor Boost.
 
 On its [perft page](https://rhalbersma.github.io/ludi-dref/perft/) the library runs in your browser and counts the ways to
 play a number of moves from any position of a variant, the usual test of a move generator.
@@ -23,26 +23,33 @@ It is also a program, `dref`, that answers the same questions in text, as an eng
 
 ## Variants
 
-| Name | Board | In [Hub](https://github.com/rhalbersma/hub/blob/master/protocol.txt) |
-| :--- | :---- | :----- |
-| `international` | 10x10 | `normal` |
-| `killer` | 10x10 | `killer` |
-| `breakthrough` | 10x10 | `bt` |
-| `frisian` | 10x10 | `frisian` |
-| `losing` | 10x10 | `losing` |
-| `checkers` | 8x8 | `checkers` |
-| `suicidecheckers` | 8x8 | `suicide` |
-| `kingscourt` | 8x8 | `kingscourt` |
-| `italian` | 8x8 | `italian` |
-| `pool` | 8x8 | `pool` |
-| `spanish` | 8x8 | `spanish` |
-| `russian` | 8x8 | `russian` |
-| `brazilian` | 8x8 | `brazilian` |
-| `czech` | 8x8 | `czech` |
-| `thai` | 8x8 | `thai` |
+A variant has the name of its rules, and one more word if it has another goal than to take all pieces or block them:
 
-The first five are the names that engines on 10x10 use for the Hub protocol. The others are ours, and
-[Draughts engines over Hub](doc/hub.md) is for the authors of engines that want to play them.
+| Name | Goal |
+| :--- | :--- |
+| `checkers` | the usual one |
+| `checkers-giveaway` | to lose all your pieces, or to have no moves left |
+| `checkers-breakthrough` | to get the first king |
+
+So there are three of each of these twelve:
+
+| Board | Names |
+| :---- | :---- |
+| 10x10 | `international`, `killer`, `frisian`, `frysk` |
+| 8x8 | `checkers`, `italian`, `pool`, `spanish`, `russian`, `brazilian`, `czech`, `thai` |
+
+`frysk` is Frysk!, which is Frisian with five men each. Some have other names too, which the library also reads:
+
+| Name | Other names |
+| :--- | :---------- |
+| `international` | `normal` |
+| `international-giveaway` | `losing` |
+| `international-breakthrough` | `bt`, `breakthrough` |
+| `checkers-giveaway` | `suicide`, `suicidecheckers` |
+| `checkers-breakthrough` | `kingscourt` |
+
+`normal`, `losing` and `bt` are those of the [Hub protocol](https://github.com/rhalbersma/hub/blob/master/protocol.txt), and
+[Draughts engines over Hub](doc/hub.md) is for the authors of engines that want to play the variants that it does not have.
 
 ## Usage
 
