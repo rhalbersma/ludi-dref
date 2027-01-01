@@ -155,9 +155,10 @@ private:
                         auto const brief = notation(DREF_PDN);
                         lines += full == brief ? std::format(" {}", full) : std::format(" {}={}", full, brief);
                 }
-                constexpr auto names = std::array<std::string_view, 4>{"none", "white", "black", "draw"};
-                auto reason          = std::array<char, 80>();
-                auto const verdict   = dref_judge(g, reason.data(), static_cast<int>(reason.size()));
+                constexpr auto names      = std::array<std::string_view, 4>{"none", "white", "black", "draw"};
+                constexpr auto max_reason = 80UZ;
+                auto reason               = std::array<char, max_reason>();
+                auto const verdict        = dref_judge(g, reason.data(), static_cast<int>(reason.size()));
                 return lines + std::format("\nresult {}{}{}\n", names.at(static_cast<std::size_t>(verdict)), verdict == DREF_ONGOING ? "" : " ", reason.data());
         }
 };

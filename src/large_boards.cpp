@@ -5,8 +5,9 @@
 
 #include "basic_game.hpp"        // breakthrough, giveaway, make_entry
 #include "game.hpp"              // entry
+#include <ludi/dctl/game.hpp>    // setup
 #include <ludi/dctl/ui/hub.hpp>  // frisian
-#include <ludi/dctl/variant.hpp> // international, killer, setup
+#include <ludi/dctl/variant.hpp> // international, killer
 #include <array>                 // array
 #include <span>                  // span
 
