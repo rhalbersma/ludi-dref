@@ -85,6 +85,10 @@ CI covers the toolchains in the table below, and no older ones.
 
 ## Installation
 
+[A release](https://github.com/rhalbersma/ludi-dref/releases) has the shared library ready to use, with its header and its
+CMake package, for Windows (x64 and x86), Linux (x64, glibc 2.38 or later) and macOS (arm64, 14 or later). To build it
+yourself:
+
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLUDI_DREF_STATIC_RUNTIME=ON
 cmake --build build --parallel
