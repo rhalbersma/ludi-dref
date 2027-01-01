@@ -24,6 +24,20 @@ target_link_libraries(
     ludi_dref_warnings
 )
 
+# A fixed level, so that every machine runs the same code: native would change the inputs of every test from one CI runner
+# to the next. It is the compiler's own default on other processors and in a cross build, such as Emscripten's.
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND NOT CMAKE_CROSSCOMPILING)
+    set(ludi_dref_test_arch_default x86-64-v3)
+else()
+    set(ludi_dref_test_arch_default "")
+endif()
+set(LUDI_DREF_TEST_ARCH "${ludi_dref_test_arch_default}" CACHE STRING "The -march of the tests on Clang and GCC: x86-64-v3, which has AVX2 and BMI2, on x86-64; x86-64 on a processor without them; empty for the compiler's own default")
+# clang-cl has Clang's id but takes -march only behind /clang:, and keeps its default as MSVC does.
+target_compile_options(
+    ludi_dref_test_options INTERFACE
+    $<$<AND:$<BOOL:${LUDI_DREF_TEST_ARCH}>,$<OR:$<CXX_COMPILER_ID:GNU>,$<AND:$<CXX_COMPILER_ID:Clang>,$<STREQUAL:${CMAKE_CXX_COMPILER_FRONTEND_VARIANT},GNU>>>>:-march=${LUDI_DREF_TEST_ARCH}>
+)
+
 # What the tests share is not part of the installed interface.
 target_include_directories(
     ludi_dref_test_options INTERFACE
