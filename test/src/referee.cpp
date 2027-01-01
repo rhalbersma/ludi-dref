@@ -73,7 +73,7 @@ BOOST_AUTO_TEST_CASE(ADrawCountsThePositionsSinceTheStart)
         auto const start = std::string("position fen W:WK46,K47:BK1,K2 moves");
         auto const round = std::string(" 46-41 1-7 41-46 7-1");
         BOOST_CHECK(r.answer(start + round).ends_with("\nresult none\n"));
-        BOOST_CHECK(r.answer(start + round + round).ends_with("\nresult draw 3-fold repetition\n"));
+        BOOST_CHECK(r.answer(std::string(start).append(round).append(round)).ends_with("\nresult draw 3-fold repetition\n"));
 }
 
 BOOST_AUTO_TEST_CASE(WhatItCannotAnswerChangesNothing)

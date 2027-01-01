@@ -94,7 +94,7 @@ private:
                                         lines += std::format(" {}", other);
                                 }
                         }
-                        lines += "\n";
+                        lines += '\n';
                 }
                 return lines + "refereeok\n";
         }
