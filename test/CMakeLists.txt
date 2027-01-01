@@ -120,3 +120,14 @@ foreach(t ${targets})
     # Visual Studio 2026 more than its 25 minutes to write.
     add_test(NAME ${target_id} COMMAND ${target_id} --log_level=test_suite)
 endforeach()
+
+# The program itself, on standard input and output.
+if(TARGET ludi_dref_program)
+    add_test(
+        NAME program
+        COMMAND
+            ${CMAKE_COMMAND}
+            "-DPROGRAM=$<JOIN:$<TARGET_PROPERTY:ludi_dref_program,CROSSCOMPILING_EMULATOR>;$<TARGET_FILE:ludi_dref_program>,|>"
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/program/run.cmake
+    )
+endif()

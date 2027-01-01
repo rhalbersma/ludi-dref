@@ -94,5 +94,5 @@ boost = "accumulators,algorithm,container,integer,test"
 [changes]
 readme_examples = true
 
-# The shared libraries a release carries.
+# The program and the shared libraries a release carries.
 [own.release]

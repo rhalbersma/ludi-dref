@@ -3,7 +3,7 @@
 #    (See accompanying file LICENSE_1_0.txt or copy at
 #          http://www.boost.org/LICENSE_1_0.txt)
 
-# The shared libraries of a release, for programs that load them without building them. A tag v* builds them and adds them
+# The program and the shared libraries of a release, for those who use them without building them. A tag v* builds them and adds them
 # to its GitHub release, which is a draft unless the maintainer has published one already. A pull request that changes how
 # they are made builds them too, and publishes nothing.
 
@@ -88,6 +88,8 @@ jobs:
           cmake --build consumer --config Release
           program=$(find consumer -type f \( -name main -o -name main.exe \) | head -n 1)
           PATH="$PWD/$PACKAGE/bin:$PATH" "$program"
+          printf 'referee\nvariant frisian\nposition startpos moves 32-27\n' | "$PACKAGE/bin/dref" | tee answer.txt
+          tr -d '\r' < answer.txt | tail -n 1 | grep -qx 'result none'
 
       - name: Pack
         shell: bash
@@ -100,7 +102,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    name: Add the libraries to the release
+    name: Add the packages to the release
     needs: build
     if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04

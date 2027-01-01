@@ -36,7 +36,7 @@ extern "C" {
 #define DREF_INTERFACE 1
 
 LUDI_DREF_API int dref_interface(void);
-// The version of the library, such as "0.2.0".
+// The version of the library, such as "0.3.0".
 LUDI_DREF_API char const* dref_version(void);
 
 // The variants, numbered from 0. The functions below return a null pointer, 0 or -1 for a number that has none.

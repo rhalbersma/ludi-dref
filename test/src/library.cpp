@@ -18,7 +18,7 @@ BOOST_AUTO_TEST_SUITE(Interface)
 BOOST_AUTO_TEST_CASE(ItSaysWhichOneItIs)
 {
         BOOST_CHECK_EQUAL(dref_interface(), DREF_INTERFACE);
-        BOOST_CHECK_EQUAL(dref_version(), "0.2.0");
+        BOOST_CHECK_EQUAL(dref_version(), "0.3.0");
 }
 
 BOOST_AUTO_TEST_CASE(EveryVariantIsFoundByItsName)

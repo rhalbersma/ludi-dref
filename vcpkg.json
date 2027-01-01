@@ -1,6 +1,6 @@
 {
   "name": "ludi-dref",
-  "version-string": "0.2.0",
+  "version-string": "0.3.0",
   "description": "A referee for draughts and checkers",
   "homepage": "https://github.com/rhalbersma/ludi-dref",
   "license": "BSL-1.0",

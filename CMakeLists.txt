@@ -6,7 +6,7 @@
 cmake_minimum_required(VERSION 4.2)
 project(
     ludi-dref
-    VERSION 0.2.0
+    VERSION 0.3.0
     DESCRIPTION "A referee for draughts and checkers"
     # Spelled out: project() expands its arguments before it sets PROJECT_NAME, so ${PROJECT_NAME} here is empty.
     HOMEPAGE_URL "https://github.com/rhalbersma/ludi-dref"
@@ -26,7 +26,14 @@ if(EMSCRIPTEN)
 endif()
 option(LUDI_DREF_SHARED "Build ludi-dref as a shared library" ${ludi_dref_can_share})
 # For a release, so that it runs on a machine without the compiler's runtime. Not the default, as the sanitizers cannot do it.
-option(LUDI_DREF_STATIC_RUNTIME "Link the C++ runtime into the shared library" OFF)
+option(LUDI_DREF_STATIC_RUNTIME "Link the C++ runtime into the shared library and the program" OFF)
+# The program needs standard input and output, which a browser and a phone do not give it.
+if(EMSCRIPTEN OR IOS)
+    set(ludi_dref_can_run OFF)
+else()
+    set(ludi_dref_can_run ${PROJECT_IS_TOP_LEVEL})
+endif()
+option(LUDI_DREF_PROGRAM "Build dref, the referee as a program" ${ludi_dref_can_run})
 
 if(LUDI_DREF_STATIC_RUNTIME)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
@@ -100,11 +107,27 @@ if(LUDI_DREF_SHARED AND LUDI_DREF_STATIC_RUNTIME AND NOT MSVC AND NOT APPLE)
     target_link_options(${PROJECT_NAME} PRIVATE -static-libgcc -static-libstdc++ $<$<PLATFORM_ID:Windows>:-static>)
 endif()
 
+# The referee as a program of one file: it has the library in it, and does not load it.
+if(LUDI_DREF_PROGRAM)
+    add_executable(ludi_dref_program src/main.cpp src/referee.hpp $<TARGET_OBJECTS:${PROJECT_NAME}>)
+    set_target_properties(ludi_dref_program PROPERTIES OUTPUT_NAME dref)
+    target_compile_features(ludi_dref_program PRIVATE cxx_std_23)
+    target_compile_definitions(ludi_dref_program PRIVATE LUDI_DREF_STATIC)
+    target_include_directories(ludi_dref_program PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    if(LUDI_DREF_STATIC_RUNTIME AND NOT MSVC AND NOT APPLE)
+        target_link_options(ludi_dref_program PRIVATE -static-libgcc -static-libstdc++ $<$<PLATFORM_ID:Windows>:-static>)
+    endif()
+    install(TARGETS ludi_dref_program RUNTIME)
+endif()
+
 # Tests, and their Boost.Test dependency, only exist when ludi-dref itself is being developed.
 if(PROJECT_IS_TOP_LEVEL)
     include(CTest)
     include(cmake/${PROJECT_NAME}Warnings.cmake)
     target_link_libraries(${PROJECT_NAME} PRIVATE $<BUILD_LOCAL_INTERFACE:ludi_dref_warnings>)
+    if(LUDI_DREF_PROGRAM)
+        target_link_libraries(ludi_dref_program PRIVATE ludi_dref_warnings)
+    endif()
     if(BUILD_TESTING)
         add_subdirectory(test)
     endif()

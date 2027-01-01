@@ -18,6 +18,9 @@ play a number of moves from any position of a variant, the usual test of a move 
 ludi-dref is one of the ludi libraries for board games, beside [ludi-geom](https://github.com/rhalbersma/ludi-geom),
 [ludi-tree](https://github.com/rhalbersma/ludi-tree) and ludi-dctl.
 
+It is also a program, `dref`, that answers the same questions in text, as an engine answers a tournament manager:
+[The referee protocol](doc/referee.md) describes it. A program that uses it loads nothing and links with nothing.
+
 ## Variants
 
 | Name | Board | In [Hub](https://github.com/rhalbersma/hub/blob/master/protocol.txt) |
@@ -85,8 +88,8 @@ CI covers the toolchains in the table below, and no older ones.
 
 ## Installation
 
-[A release](https://github.com/rhalbersma/ludi-dref/releases) has the shared library ready to use, with its header and its
-CMake package, for Windows (x64 and x86), Linux (x64, glibc 2.38 or later) and macOS (arm64, 14 or later). To build it
+[A release](https://github.com/rhalbersma/ludi-dref/releases) has the program `dref` and the shared library ready to use, the
+latter with its header and its CMake package, for Windows (x64 and x86), Linux (x64, glibc 2.38 or later) and macOS (arm64, 14 or later). To build it
 yourself:
 
 ```sh
@@ -95,11 +98,12 @@ cmake --build build --parallel
 cmake --install build --prefix <folder>
 ```
 
-This makes `ludi_dref.dll`, `libludi_dref.so` or `libludi_dref.dylib`. With `LUDI_DREF_STATIC_RUNTIME` the first two
-hold the C++ runtime, so that they run where the compiler is not installed; without it they need that of the compiler.
-`LUDI_DREF_SHARED=OFF` makes a static library.
+This makes `ludi_dref.dll`, `libludi_dref.so` or `libludi_dref.dylib`, and the program. With `LUDI_DREF_STATIC_RUNTIME`
+those for Windows and Linux hold the C++ runtime, so that they run where the compiler is not installed; without it they need that of the compiler.
+`LUDI_DREF_SHARED=OFF` makes a static library. The program `dref`, or `dref.exe`, is one file that needs no other, and
+`LUDI_DREF_PROGRAM=OFF` leaves it out.
 
-In CMake, `find_package(ludi-dref 0.2.0 CONFIG REQUIRED)`, `add_subdirectory(external/ludi-dref)` and `FetchContent` all
+In CMake, `find_package(ludi-dref 0.3.0 CONFIG REQUIRED)`, `add_subdirectory(external/ludi-dref)` and `FetchContent` all
 provide the target `ludi::dref`:
 
 ```cmake
@@ -107,7 +111,7 @@ include(FetchContent)
 FetchContent_Declare(
     ludi-dref
     GIT_REPOSITORY https://github.com/rhalbersma/ludi-dref.git
-    GIT_TAG v0.2.0 # The newest release; main carries what has merged since.
+    GIT_TAG v0.3.0 # The newest release; main carries what has merged since.
 )
 FetchContent_MakeAvailable(ludi-dref)
 

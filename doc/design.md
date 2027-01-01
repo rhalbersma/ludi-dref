@@ -21,6 +21,19 @@ the games that it knows itself.
 - **One interface number.** `DREF_INTERFACE` grows only when a program that was built for an older one no longer works.
   A new variant or function leaves it as it is.
 
+## The program
+
+The library spares a tournament manager the rules, but it still has to load a file, find its functions and call them,
+and the C interface speaks of squares and of Hub. `dref` is a process instead, as an engine is, and its
+[protocol](referee.md) is text that fits any game.
+
+- **Each question has the whole game in it**, as `position` has in UCI. So there is no state to keep in step, and one
+  process can serve many games. An answer takes some 0.1 ms, which is nothing beside a move.
+- **Each answer says when it ends**, so a caller never waits for what does not come.
+- **One file.** The library is compiled into it, and with `LUDI_DREF_STATIC_RUNTIME` the C++ runtime is too.
+
+It uses only the C interface of the library, in `src/referee.hpp`.
+
 ## The implementation
 
 `game` is the abstract game that the C functions call, and `basic_game` implements it once, as a template over the

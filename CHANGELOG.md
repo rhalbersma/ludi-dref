@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2027-01-01)
+
+- `dref` is the referee as a program, which answers questions in text on standard input and output:
+  [its protocol](doc/referee.md) has nothing of draughts in it, so that a tournament manager can use it for any game.
+- A release carries the program, ready to use, beside the library.
+- The tests are built for `x86-64-v3` on x86-64. The library and the program still run on any x86-64 processor.
+
 ## 0.2.0 (2027-01-01)
 
 - `dref_perft` counts the lines of moves from a position, and [a page on the site](doc/perft.md) runs it in the browser.
